@@ -24,6 +24,7 @@ The Model Context Protocol (MCP) enables Claude to access private data, APIs, an
   - Everart - Interface with Everart API for digital art and design tools
   - Exa - Search the web with Exa
   - Filesystem - Access and manage local filesystem
+  - Floo - Build and run production web apps with hosting, Postgres, auth, scheduled jobs and storage
   - GitHub - Access your GitHub repositories
   - GitLab - Manage GitLab repositories and resources
   - Google Drive - Access and search files in your Google Drive
