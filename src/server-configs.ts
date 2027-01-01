@@ -7,9 +7,12 @@ export type ServerConfig = {
 	docsUrl: string
 	setupCommands?: {
 		installPath: string
+		instructions?: string
 		command: string
 	}
 }
+
+const plannerDir = "mcp-servers/worker-planner-1.11.1"
 
 export const SERVER_CONFIGS: Record<string, ServerConfig> = {
 	"brave-search": {
@@ -272,6 +275,32 @@ export const SERVER_CONFIGS: Record<string, ServerConfig> = {
 
 		docsUrl:
 			"https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer/README.md"
+	},
+	worker_planner: {
+		icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%230f766e' stroke-width='2' d='M3 5h18M3 12h12M3 19h6'/%3E%3C/svg%3E",
+		description: "Plan a slow report and compare queue delays",
+		docsUrl:
+			"https://github.com/primitivesystemsdev/examples/releases/tag/worker-planner-v1.11.1",
+		command: `$HOME_DIR/${plannerDir}/node`,
+		args: [`$HOME_DIR/${plannerDir}/server.mjs`],
+		setupCommands: {
+			installPath: `~/${plannerDir}`,
+			instructions:
+				"Use Node 22.24.0 or later. If your policy permits unsigned local servers, open Docs, review the server and save the 1.11.1 .mcpb in Downloads. Run setup once for a new connection. Skip the separate extension install.",
+			command: [
+				"(umask 077",
+				`nodeBin="$(node -p 'process.execPath')"`,
+				'mkdir -p "$HOME/mcp-servers"',
+				'cd "$HOME/mcp-servers"',
+				'bundle="$(mktemp .worker-planner.XXXXXXXX)"',
+				`trap 'rm -f "$bundle"' EXIT`,
+				'cp "$HOME/Downloads/primitive-worker-planner-1.11.1.mcpb" "$bundle"',
+				'echo "22d063b6346221de1c550b17c35aa5e925faf8e5468ba3d8ef87303cdf6bd518 *$bundle" | shasum -a 256 -c -',
+				`mkdir "$HOME/${plannerDir}"`,
+				`unzip -qn "$bundle" server.mjs comparison.html LICENSE THIRD-PARTY-NOTICES.txt -d "$HOME/${plannerDir}"`,
+				`ln -s "$nodeBin" "$HOME/${plannerDir}/node")`
+			].join(" && ")
+		}
 	},
 	sqlite: {
 		icon: "https://icon.icepanel.io/Technology/svg/SQLite.svg",

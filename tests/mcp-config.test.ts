@@ -14,6 +14,7 @@ import {
 	prepareMcpConfigForExport,
 	validateMcpConfig
 } from "../src/mcp-config"
+import { SERVER_CONFIGS } from "../src/server-configs"
 
 describe("MCP config input validation", () => {
 	const invalidContainers: unknown[] = [
@@ -139,8 +140,13 @@ describe("MCP config export", () => {
 		try {
 			const marker = join(home, "command-was-executed")
 			const suspiciousValue = `normal'; touch '${marker}'; echo '\n$DOLLAR and é`
+			const planner = SERVER_CONFIGS.worker_planner
 			const config = validateMcpConfig({
 				mcpServers: {
+					worker_planner: {
+						command: planner.command,
+						args: planner.args
+					},
 					custom: {
 						command: "npx",
 						args: ["-y", "custom"],
@@ -166,6 +172,11 @@ describe("MCP config export", () => {
 			expect(saved.mcpServers.exa.args).toEqual([
 				`${home}/mcp-servers/exa-mcp-server-main/build/index.js`
 			])
+			const directory = join(home, "mcp-servers/worker-planner-1.11.1")
+			expect(saved.mcpServers.worker_planner).toEqual({
+				command: join(directory, "node"),
+				args: [join(directory, "server.mjs")]
+			})
 			expect(saved.preferences).toEqual({ theme: "dark" })
 		} finally {
 			rmSync(home, { recursive: true, force: true })

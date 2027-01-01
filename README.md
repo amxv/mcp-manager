@@ -37,9 +37,24 @@ The Model Context Protocol (MCP) enables Claude to access private data, APIs, an
   - Slack - Access your Slack workspace
   - SQLite - Manage SQLite databases
   - Todoist - Access and search your Todoist tasks
+  - [Worker Planner](#try-worker-planner) - Choose where to run a report after the tab closes
   - YouTube Transcript - Access and search YouTube transcripts
 - 🛠 Simple configuration of environment variables and server settings
 - 📋 One-click copying of terminal commands for installation
+
+## Try Worker Planner
+
+A report takes 90 seconds and your request times out after 10. Where can you run it?
+
+If Worker Planner is already connected, skip setup. For a new connection, check that `worker_planner` and `~/mcp-servers/worker-planner-1.11.1` are unused. Use Node 22.24.0 or newer and confirm that your policy allows unsigned local servers.
+
+Choose **Add Server → Worker_planner** and open **Docs**. Review the server and save `primitive-worker-planner-1.11.1.mcpb` in Downloads. Skip the separate extension install.
+
+Load your existing config and back it up before applying changes. The save command replaces the file. The one-time setup command verifies the bundle checksum, extracts the server and chart into a new private folder and links the current Node executable. Stop on any error. After restarting Claude, review the tool calls using these synthetic facts.
+
+> Call only `choose_worker_placement` on `worker_planner`. A 90-second report reads live rows, has no queue and must survive a closed tab. The request times out after 10 seconds. Use `{"mayRunInRequest":false,"mayRunInBrowser":false,"existingQueueMeetsDeadline":false,"sharedPrivateDisk":false,"calculation":"other","jobSize":"unknown","data":"unknown"}`. Repeat changing only `sharedPrivateDisk` to `true`. Show each path and reason. Start no jobs.
+
+Expect `database_queue`, then `local_worker` when both processes can write to one private directory on persistent local disk. The planner runs locally. Claude may send the inputs and replies to its model.
 
 ## Tech Stack
 
