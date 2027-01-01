@@ -122,6 +122,11 @@ export function MCPServerCard({
 					</div>
 				</div>
 				<div className="collapse-content">
+					{serverConfig?.setupCommands?.instructions && (
+						<p className="mb-4 text-sm">
+							{serverConfig.setupCommands.instructions}
+						</p>
+					)}
 					{isFilesystemServer ? (
 						<FilesystemConfig
 							initialPaths={
